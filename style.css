@@ -1,0 +1,565 @@
+/* RESET DASAR */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Bagian Body */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f9f9f9;
+    scroll-behavior: smooth;
+}
+
+/* TYPOGRAPHY */
+h1, h2 {
+    color: #1a1a1a;
+    font-weight: 700;
+}
+
+h1 { font-size: 3em; }
+h2 { font-size: 2.5em; margin-bottom: 20px; }
+
+p { margin-bottom: 15px; }
+
+/* Link styles gambar *
+
+/* Bagian Header / Navigasi */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: #000000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.5em;
+    font-weight: 900;
+    color: #fde249c4; /* Warna Utama */
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: #555;
+    margin-left: 25px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.main-nav a:hover {
+    color: #646566;
+}
+
+.menu-toggle {
+    display: none; /* Sembunyikan di desktop */
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: #757575;
+}
+
+/* Bagian Tombol */
+.btn-primary, .btn-secondary, .btn-card {
+    display: inline-block;
+    padding: 10px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: #a7a8a8; /* Warna Utama */
+    color: rgb(0, 0, 0);
+    border: 2px solid #8a8585;
+    margin-top: 15px;
+}
+
+.btn-primary:hover {
+    background-color: #e8e8e9;
+    border-color: #969696;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: #959596;
+    border: 1px solid #bcbcbd;
+    margin-top: 20px;
+}
+
+.btn-secondary:hover {
+    background-color: #e6f0ff;
+}
+
+.btn-card {
+    background-color: #f8f8f8;
+    color: #000000;
+    border: 1px solid #ccc;
+    padding: 8px 15px;
+    font-size: 0.9em;
+}
+.btn-card:hover {
+    background-color: #d4d4d4;
+    color: rgb(153, 153, 153);
+}
+
+/* Bagian Section */
+.content-section {
+    padding: 80px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Bagian Hero (Home) */
+.hero-section {
+    height: 90vh;
+    background-image: url('file:///C:/Users/Jason%20Wildane%20C/Documents/assset%20foto%20LP%20P5/image%201.png'); /* Lokasi file*/
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    color: white;
+}
+
+ /* Kontainer Utama Chatbot */
+        .chatbot-container {
+            position: fixed; /* supaya chatbot selalu terlihat di pojok */
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            height: 450px;
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 2000;
+        }
+        
+        /* Area Pesan */
+        #chat-box {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto; /* Memungkinkan scrolling saat pesan banyak */
+            background: #f7f7f7;
+        }
+        
+        /* Gaya di Setiap Pesan */
+        .message {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-radius: 15px;
+            max-width: 80%;
+            word-wrap: break-word;
+            font-size: 0.95em;
+        }
+        
+        /* Pesan Pengguna (Kanan, Abu-abu) */
+        .user-message {
+            background: #4a4a4b; /* Warna abu-abu untuk pesan user */
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+        
+        /* Pesan Bot (Kiri, Abu-abu) */
+        .gpt-message {
+            background: #e9e9e9;
+            color: #333;
+            margin-right: auto;
+            text-align: left;
+        }
+        
+        /* Area Input dan Tombol */
+        .input-area {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #eee;
+        }
+        
+        #user-input {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            margin-right: 10px;
+            font-size: 1em;
+        }
+        
+        #send-button {
+            padding: 10px 15px;
+            background: #000000;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        #send-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+/* Overlay gambar*/
+.hero-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.35); /* transparansi */
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 30px 40px;
+    background: rgba(0, 0, 0, 0.25); /* Transparansi background teks */
+    border-radius: 10px;
+}
+
+.hero-content h1 {
+    font-size: 4em;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: white;
+}
+
+.hero-content p {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+    color: #f1f1f1;
+}
+
+
+/* DESTINATION SECTION */
+.destination-grid {
+    text-align: center;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.card {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    text-align: left;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card h3 {
+    margin: 15px 15px 5px 15px;
+}
+
+.card p {
+    margin: 0 15px 15px 15px;
+    font-size: 0.95em;
+}
+
+.card .btn-card {
+    display: block;
+    margin: 0 15px 15px 15px;
+}
+
+.full-width-btn {
+    display: block;
+    width: 250px;
+    margin: 40px auto 0 auto;
+}
+
+.south-wrapper {
+  width: 100%;
+  padding: 80px 60px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.south-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  position: relative;
+}
+
+.south-text {
+  width: 55%;
+  z-index: 2;
+}
+
+.south-text h1 {
+  font-size: 46px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.south-text p {
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 30px;
+  max-width: 600px;
+}
+
+.see-more {
+  padding: 12px 28px;
+  background: white;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.see-more:hover {
+  background: #eee;
+}
+
+/*background hitam di belakang teks*/
+
+.destination-wrapper {
+    background-color: #757575; /* hitam */
+    padding: 40px;
+    border-radius: 12px;
+}
+
+/* image styling */
+.south-image {
+  width: 40%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.south-image img {
+  width: 350px;         /* biar gak besar-besar banget*/
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;     /* menjaga supaya posisi tetap portrait */
+}
+
+/* supaya responsive */
+@media (max-width: 900px) {
+  .south-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .south-text {
+    width: 100%;
+  }
+
+  .south-image {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .south-image img {
+    width: 260px;
+  }
+}
+
+/* style untuk Header Bagian Culture */
+.culture-highlight {
+    padding-bottom: 120px; 
+    background-color: #ffffff; /* warna background berwarna putih*/
+    text-align: center; 
+}
+
+.culture-header {
+    text-align: center;
+    margin-bottom: 50px;
+    padding-top: 40px; /* Jarak dari atas */
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.section-tag {
+    font-size: 0.8em;
+    color: #888;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.culture-header h2 {
+    font-size: 2.5em;
+    margin: 10px 0 5px 0;
+    color: #333;
+}
+
+.section-subtitle {
+    color: #555;
+    font-size: 1.1em;
+}
+
+/* style untuk grid pada Konten */
+.highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* untuk 3 column*/
+    gap: 30px;
+    max-width: 1000px; /* untuk menyesuaikan lebar maksimum grid */
+    margin: 0 auto;
+}
+
+.grid-item {
+    text-align: center;
+}
+
+.grid-item img {
+    width: 100%;
+    /* menggunakan rasio 4:3 untuk gambar */
+    aspect-ratio: 4 / 3; 
+    object-fit: cover;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.grid-item img:hover {
+    transform: scale(1.02);
+}
+
+.grid-item p {
+    margin-top: 10px;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: #444;
+}
+
+/* supaya responsif untuk Mobile dan Tablet */
+@media (max-width: 992px) {
+    .highlight-grid {
+        /* untuk mengubah 2 column */
+        grid-template-columns: repeat(2, 1fr); 
+    }
+}
+
+@media (max-width: 576px) {
+    .highlight-grid {
+        grid-template-columns: 1fr; 
+    }
+    .culture-highlight {
+        padding-bottom: 80px; 
+    }
+}
+
+/* Bagian Footer */
+footer {
+    background-color: #222;
+    color: #ccc;
+    padding: 50px 5%;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto 30px auto;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.footer-links, .footer-contact {
+    min-width: 200px;
+}
+
+.footer-links h4, .footer-contact h4 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 1.2em;
+}
+
+.footer-links a {
+    display: block;
+    text-decoration: none;
+    color: #ccc;
+    margin-bottom: 10px;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: #929496;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #444;
+    padding-top: 20px;
+}
+
+/* responsife mobile*/
+@media (max-width: 768px) {
+    h1 { font-size: 2.5em; }
+    h2 { font-size: 2em; }
+
+    /* Navigasi Mobile */
+    .main-nav {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 80px; /* Di bawah header */
+        left: 0;
+        width: 100%;
+        background-color: #fff;
+        box-shadow: 0 4px 5px rgba(0, 0, 0, 0.1);
+        padding: 10px 0;
+    }
+
+    .main-nav.active {
+        display: flex;
+    }
+
+    .main-nav a {
+        margin: 0;
+        padding: 10px 5%;
+        border-bottom: 1px solid #eee;
+        text-align: center;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    /* Footer Mobile */
+    .footer-content {
+        flex-direction: column;
+        gap: 40px;
+    }
+}
